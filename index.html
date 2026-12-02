@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>微醺之夜｜找個時間</title>
+<title>微醺之夜｜挑個日子</title>
 <meta name="theme-color" content="#17120f">
 <style>
 :root{
@@ -16,69 +16,66 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;
   background-image:radial-gradient(900px 500px at 50% -10%,rgba(138,58,66,.16),transparent 70%)}
-.wrap{width:min(720px,92%);margin-inline:auto}
+.wrap{width:min(680px,92%);margin-inline:auto}
 header{padding:72px 0 36px;text-align:center;border-bottom:1px solid var(--line)}
 .kicker{font-size:.72rem;letter-spacing:.4em;color:var(--brass)}
 h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,7vw,2.9rem);letter-spacing:.08em;margin:14px 0 10px}
 header p{color:var(--muted);font-size:.98rem}
 .rule{width:44px;height:1px;background:var(--brass);margin:22px auto 0}
-section{padding:44px 0 8px}
+section{padding:40px 0 8px}
 h2{font-family:var(--serif);font-size:1.25rem;font-weight:600;letter-spacing:.1em;margin-bottom:6px}
 h2 small{font-family:var(--sans);font-size:.78rem;color:var(--muted);letter-spacing:.04em;font-weight:400;margin-left:8px}
-.hint{color:var(--muted);font-size:.88rem;margin-bottom:18px}
+.hint{color:var(--muted);font-size:.88rem;margin-bottom:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
 label.lbl{display:block;font-size:.82rem;color:var(--muted);letter-spacing:.08em;margin-bottom:6px}
-input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 14px;color:var(--text);font:inherit;outline:none;transition:border-color .2s}
-input[type=text]:focus{border-color:var(--brass)}
-.field{margin-bottom:20px}
+input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 14px;color:var(--text);font:inherit;outline:none;transition:border-color .2s;color-scheme:dark}
+input:focus{border-color:var(--brass)}
+.field{margin-bottom:18px}
 .field.err input{border-color:var(--wine)}
 .msg{display:none;font-size:.8rem;color:#c9777f;margin-top:6px}
-.field.err .msg,.msg.show{display:block}
-
-/* grid */
-.scroll{overflow-x:auto}
-table.grid{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;min-width:360px}
-.grid th{font-weight:400;font-size:.8rem;color:var(--muted);padding:2px 0 6px}
-.grid th.day{cursor:pointer;user-select:none;transition:color .2s}
-.grid th.day:hover{color:var(--brass)}
-.grid th.row{text-align:left;width:64px;padding-right:6px;line-height:1.2}
-.grid th.row small{display:block;font-size:.68rem;color:#6e6153}
-.cell{display:block;width:100%;height:46px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:.85rem;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
-.pick .cell:hover{border-color:var(--brass)}
-.pick .cell:active{transform:scale(.95)}
-.pick .cell[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b140e;font-weight:700}
-.pick .cell[aria-pressed=true]::after{content:"✓"}
-.cell:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-.cell.top{box-shadow:0 0 0 2px var(--brass)}
-.res .cell{cursor:pointer;color:var(--text)}
-.res .cell.sel{border-color:var(--text)}
-
-.btn{display:inline-block;cursor:pointer;border:1px solid var(--brass);background:transparent;color:var(--brass);font:inherit;letter-spacing:.2em;padding:11px 28px;border-radius:6px;transition:background .2s,color .2s}
-.btn:hover{background:var(--brass);color:#1b140e}
-.btn.solid{background:var(--brass);color:#1b140e;font-weight:700}
-.btn.solid:hover{background:#cdb078}
-.row-end{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
-.status{font-size:.78rem;color:var(--muted)}
+.field.err .msg{display:block}
+.two{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.two .field{margin-bottom:0}
+.btn{cursor:pointer;border:1px solid var(--brass);background:var(--brass);color:#1b140e;font:inherit;font-weight:700;letter-spacing:.14em;padding:11px 22px;border-radius:6px;transition:background .2s,transform .1s;white-space:nowrap;height:44px}
+.btn:hover{background:#cdb078}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:wait}
+.status{margin-top:14px;font-size:.78rem;color:var(--muted)}
 .status b{color:var(--brass);font-weight:500}
 
-/* results */
-.top{list-style:none;margin-bottom:20px;display:grid;gap:8px}
-.top li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);font-size:.95rem}
-.top li:first-child{border-color:var(--brass)}
-.top .who{color:var(--muted);font-size:.82rem}
-.top .n{font-family:var(--serif);color:var(--brass);white-space:nowrap}
-.detail{min-height:1.8em;margin-top:14px;font-size:.88rem;color:var(--muted)}
-.detail b{color:var(--text);font-weight:500}
-.people{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 6px 5px 13px;border:1px solid var(--line);border-radius:99px;font-size:.85rem;background:var(--panel-2)}
-.chip button{border:0;background:none;color:var(--muted);cursor:pointer;width:22px;height:22px;border-radius:50%;font-size:1rem;line-height:1}
-.chip button:hover{background:var(--wine);color:#fff}
-.chip em{font-style:normal;color:var(--muted);font-size:.78rem}
-.empty{color:var(--muted);font-size:.9rem;text-align:center;padding:10px 0}
+/* list */
+.list{list-style:none;display:grid;gap:10px}
+.item{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;transition:border-color .2s}
+.item.lead{border-color:var(--brass);background:var(--panel-2)}
+.item.past{opacity:.45}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:14px}
+.date .md{font-family:var(--serif);font-size:1.45rem;line-height:1.2;font-weight:700}
+.date .wk{font-size:.78rem;color:var(--muted);letter-spacing:.1em}
+.info{min-width:0}
+.tag{display:inline-block;font-size:.68rem;letter-spacing:.16em;color:var(--brass);border:1px solid var(--brass);border-radius:99px;padding:0 9px;margin-bottom:4px}
+.by{font-size:.8rem;color:var(--muted)}
+.voters{font-size:.9rem;word-break:break-all}
+.side{display:flex;flex-direction:column;align-items:center;gap:6px}
+.plus{cursor:pointer;min-width:70px;height:40px;border-radius:99px;border:1px solid var(--brass);background:transparent;color:var(--brass);font:inherit;font-size:.95rem;letter-spacing:.04em;transition:background .2s,color .2s,transform .1s}
+.plus:hover{background:rgba(183,154,98,.15)}
+.plus:active{transform:scale(.94)}
+.plus.on{background:var(--brass);color:#1b140e;font-weight:700}
+.plus:disabled{opacity:.5;cursor:wait}
+.del{border:0;background:none;color:var(--muted);font-size:.74rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.del:hover{color:#c9777f}
+.empty{padding:34px 0;text-align:center;color:var(--muted);font-size:.92rem;border:1px dashed var(--line);border-radius:10px}
 footer{padding:56px 0 64px;text-align:center;color:var(--muted);font-size:.85rem;letter-spacing:.1em}
-.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);opacity:0;background:var(--text);color:var(--bg);padding:10px 22px;border-radius:6px;font-size:.9rem;transition:.35s;pointer-events:none;z-index:9}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);opacity:0;background:var(--text);color:var(--bg);padding:10px 22px;border-radius:6px;font-size:.9rem;transition:.35s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1}
-@media(max-width:520px){.card{padding:16px}.cell{height:42px}.grid th.row{width:54px}header{padding-top:56px}}
+@media(max-width:520px){
+  .card{padding:16px}
+  .two{grid-template-columns:1fr}
+  .btn{width:100%}
+  .item{grid-template-columns:62px 1fr;gap:12px}
+  .side{grid-column:1 / -1;flex-direction:row;justify-content:space-between}
+  .date .md{font-size:1.25rem}
+  header{padding-top:56px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -88,45 +85,37 @@ footer{padding:56px 0 64px;text-align:center;color:var(--muted);font-size:.85rem
   <div class="wrap">
     <div class="kicker">LET'S GET TIPSY</div>
     <h1>微醺之夜</h1>
-    <p>老地方，老朋友。先看看大家哪天有空。</p>
+    <p>老地方，老朋友。提個日子，可以的就 +1。</p>
     <div class="rule"></div>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- 選時間 -->
-  <section id="pick">
-    <h2>你哪時候可以？<small>可複選，點一下選取</small></h2>
-    <p class="hint">點星期可整天一起選。再填一次同名字會覆蓋舊的。</p>
-    <form class="card pick" id="form" novalidate>
+  <section>
+    <h2>提一個日子</h2>
+    <p class="hint">別人提過的日子，也可以直接在下面 +1。</p>
+    <form class="card" id="form" novalidate>
       <div class="field" id="nameField">
-        <label class="lbl" for="name">名字</label>
+        <label class="lbl" for="name">你的名字</label>
         <input type="text" id="name" maxlength="20" placeholder="你是誰" autocomplete="nickname">
         <div class="msg">先寫個名字吧</div>
       </div>
-      <div class="scroll"><table class="grid" id="pickGrid" aria-label="選擇有空的時段"></table></div>
-      <div class="msg" id="slotMsg">至少選一個時段</div>
-      <div class="field" style="margin:18px 0 0">
-        <label class="lbl" for="note">備註（選填）</label>
-        <input type="text" id="note" maxlength="40" placeholder="例如：晚上我 21:00 後才行">
+      <div class="two">
+        <div class="field" id="dateField">
+          <label class="lbl" for="date">幾月幾號</label>
+          <input type="date" id="date">
+          <div class="msg" id="dateMsg">請選一個今天以後的日期</div>
+        </div>
+        <button class="btn" type="submit" id="addBtn">提議這天</button>
       </div>
-      <div class="row-end">
-        <button class="btn solid" type="submit">記下來</button>
-        <span class="status" id="status"></span>
-      </div>
+      <div class="status" id="status"></div>
     </form>
   </section>
 
-  <!-- 統計 -->
-  <section id="result">
-    <h2>目前統計<small id="count"></small></h2>
-    <p class="hint">顏色越深，有空的人越多。點格子可看是誰。</p>
-    <div class="card res">
-      <ul class="top" id="top"></ul>
-      <div class="scroll"><table class="grid" id="resGrid" aria-label="統計結果"></table></div>
-      <div class="detail" id="detail"></div>
-      <div class="people" id="people"></div>
-    </div>
+  <section>
+    <h2>大家提的日子<small id="count"></small></h2>
+    <p class="hint">按 +1 表示這天你可以，再按一次取消。</p>
+    <ul class="list" id="list"></ul>
   </section>
 </main>
 
@@ -135,190 +124,178 @@ footer{padding:56px 0 64px;text-align:center;color:var(--muted);font-size:.85rem
 
 <script>
 /* =====================================================
-   設定區：想改的話改這裡就好
+   設定區
+   endpoint：Google Apps Script 網址（做法見檔案最下方註解）
+   留空 = 資料只存在這台裝置的瀏覽器，朋友看不到彼此的選擇
    ===================================================== */
 const CONFIG = {
-  days:  ["一","二","三","四","五","六","日"],
-  slots: [
-    {id:"noon", label:"中午", sub:"12:00"},
-    {id:"aft",  label:"下午", sub:"15:00"},
-    {id:"eve",  label:"晚上", sub:"19:00"},
-    {id:"late", label:"晚點", sub:"21:00後"}
-  ],
-  /* 想讓大家的資料「真的共用」，請把 Google Apps Script 網址貼在這裡（做法見檔案最下方註解）。
-     留空 = 資料只存在這台裝置的瀏覽器，朋友看不到彼此的選擇。 */
   endpoint: "https://script.google.com/macros/s/AKfycbwMltTUw7LMasH2LMshHx997OUnuu2OqnGDQmpwV1C8RJtKB5_lPrF0yScq3wiA0R8zTA/exec",
-  storageKey: "tipsy-night-v2"
+  storageKey: "tipsy-night-v3-dates",
+  nameKey: "tipsy-night-v3-name"
 };
 
 (function(){
   const $=(s,c=document)=>c.querySelector(s);
-  const keyOf=(d,s)=>d+"-"+s;
-  const labelOf=k=>{const [d,s]=k.split("-");return "週"+CONFIG.days[d]+" "+CONFIG.slots.find(x=>x.id===s).label;};
   const remote=!!CONFIG.endpoint;
-  let responses=[], mine=new Set(), selectedKey=null;
+  const WK=["日","一","二","三","四","五","六"];
+  let list=[], busy=false;
+
+  /* ---------- 日期工具（避免時區誤差） ---------- */
+  const pad=n=>String(n).padStart(2,"0");
+  const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
+  const parts=s=>{const [y,m,d]=s.split("-").map(Number);return{y,m,d,w:new Date(y,m-1,d).getDay()};};
+  $("#date").min=todayStr();
+
+  /* ---------- 名字記住 ---------- */
+  try{$("#name").value=localStorage.getItem(CONFIG.nameKey)||"";}catch(_){}
+  const getName=()=>$("#name").value.trim();
+  $("#name").addEventListener("change",()=>{try{localStorage.setItem(CONFIG.nameKey,getName());}catch(_){} render();});
+  $("#name").addEventListener("input",()=>$("#nameField").classList.remove("err"));
+  $("#date").addEventListener("input",()=>$("#dateField").classList.remove("err"));
 
   /* ---------- 儲存 ---------- */
   const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(CONFIG.storageKey)||"[]");}catch(_){return[];}};
-  const saveLocal=()=>{try{localStorage.setItem(CONFIG.storageKey,JSON.stringify(responses));}catch(_){toast("瀏覽器不允許儲存");}};
+  const saveLocal=()=>{try{localStorage.setItem(CONFIG.storageKey,JSON.stringify(list));}catch(_){toast("瀏覽器不允許儲存");}};
   async function post(body){
     const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
     return r.json();
   }
+  /* 統一入口：action = add | vote | remove */
+  async function act(action,date,name){
+    if(busy)return; busy=true; render();
+    try{
+      if(remote){ list=await post({action,date,name}); }
+      else{
+        const i=list.findIndex(o=>o.date===date);
+        if(action==="add"){
+          if(i<0) list.push({date,by:name,votes:[name],t:Date.now()});
+          else if(!list[i].votes.includes(name)) list[i].votes.push(name);
+        }else if(action==="vote"&&i>=0){
+          const v=list[i].votes,k=v.indexOf(name); k<0?v.push(name):v.splice(k,1);
+          if(!v.length) list.splice(i,1);
+        }else if(action==="remove"&&i>=0) list.splice(i,1);
+        saveLocal();
+      }
+    }catch(_){ toast("送出失敗，請再試一次"); }
+    busy=false; render();
+  }
   async function init(){
     if(remote){
       setStatus("同步中…");
-      try{responses=await (await fetch(CONFIG.endpoint)).json();setStatus("<b>已連線</b>，大家看到的是同一份");}
-      catch(_){responses=loadLocal();setStatus("連不上共用表單，暫時只存在這台裝置");}
+      try{list=await (await fetch(CONFIG.endpoint)).json();setStatus("<b>已連線</b>，大家看到的是同一份");}
+      catch(_){list=loadLocal();setStatus("連不上共用表單，暫時只存在這台裝置");}
     }else{
-      responses=loadLocal();
+      list=loadLocal();
       setStatus("目前<b>只存在這台裝置</b>，朋友看不到你的選擇（前端展示）");
     }
-    renderAll();
+    render();
   }
-  function setStatus(h){$("#status").innerHTML=h;}
+  const setStatus=h=>$("#status").innerHTML=h;
 
-  /* ---------- 表格 ---------- */
-  function buildGrid(table,mode){
-    let h="<thead><tr><th></th>"+CONFIG.days.map((d,i)=>`<th class="day" data-d="${i}" ${mode==="pick"?'title="整天一起選"':""}>${d}</th>`).join("")+"</tr></thead><tbody>";
-    CONFIG.slots.forEach(s=>{
-      h+=`<tr><th class="row">${s.label}<small>${s.sub}</small></th>`;
-      CONFIG.days.forEach((_,i)=>{h+=`<td><button type="button" class="cell" data-k="${keyOf(i,s.id)}" ${mode==="pick"?'aria-pressed="false"':""}></button></td>`;});
-      h+="</tr>";
-    });
-    table.innerHTML=h+"</tbody>";
-  }
-  function syncPick(){
-    document.querySelectorAll("#pickGrid .cell").forEach(c=>c.setAttribute("aria-pressed",mine.has(c.dataset.k)));
-  }
-  $("#pickGrid").addEventListener("click",e=>{
-    const c=e.target.closest(".cell");
-    if(c){mine.has(c.dataset.k)?mine.delete(c.dataset.k):mine.add(c.dataset.k);syncPick();$("#slotMsg").classList.remove("show");return;}
-    const th=e.target.closest("th.day");
-    if(th){
-      const keys=CONFIG.slots.map(s=>keyOf(th.dataset.d,s.id));
-      const all=keys.every(k=>mine.has(k));
-      keys.forEach(k=>all?mine.delete(k):mine.add(k));syncPick();$("#slotMsg").classList.remove("show");
-    }
-  });
-
-  /* 輸入已存在的名字 → 帶出他之前的選擇 */
-  $("#name").addEventListener("change",()=>{
-    const n=$("#name").value.trim();
-    const old=responses.find(r=>r.name===n);
-    if(old){mine=new Set(old.slots);$("#note").value=old.note||"";syncPick();toast("找到你之前的選擇，可直接修改");}
-  });
-
-  /* ---------- 送出 ---------- */
+  /* ---------- 提議 ---------- */
   $("#form").addEventListener("submit",async e=>{
     e.preventDefault();
-    const name=$("#name").value.trim(), note=$("#note").value.trim();
-    const badName=!name; $("#nameField").classList.toggle("err",badName);
-    const badSlot=mine.size===0; $("#slotMsg").classList.toggle("show",badSlot);
-    if(badName){$("#name").focus();return;} if(badSlot) return;
-    const entry={name,slots:[...mine],note,t:Date.now()};
-    if(remote){
-      try{responses=await post(entry);}catch(_){toast("送出失敗，請再試一次");return;}
-    }else{
-      responses=responses.filter(r=>r.name!==name);responses.push(entry);saveLocal();
+    const name=getName(), date=$("#date").value;
+    $("#nameField").classList.toggle("err",!name);
+    const badDate=!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<todayStr();
+    $("#dateField").classList.toggle("err",badDate);
+    if(!name){$("#name").focus();return;}
+    if(badDate)return;
+    try{localStorage.setItem(CONFIG.nameKey,name);}catch(_){}
+    const existed=list.some(o=>o.date===date);
+    await act("add",date,name);
+    $("#date").value="";
+    toast(existed?"這天已經有人提了，幫你 +1":"已提議，等朋友 +1");
+  });
+
+  /* ---------- 畫面 ---------- */
+  function render(){
+    const ul=$("#list"); ul.innerHTML="";
+    $("#count").textContent=list.length?`共 ${list.length} 個`:"";
+    if(!list.length){
+      const d=document.createElement("div");d.className="empty";d.textContent="還沒有人提日子，你先來";
+      ul.appendChild(d);return;
     }
-    renderAll();toast("記下了，"+name);
-    $("#result").scrollIntoView({behavior:"smooth"});
-  });
-
-  /* ---------- 統計 ---------- */
-  function renderAll(){
-    const total=responses.length;
-    $("#count").textContent=total?`已有 ${total} 人回覆`:"";
-    const counts={},who={};
-    responses.forEach(r=>r.slots.forEach(k=>{counts[k]=(counts[k]||0)+1;(who[k]=who[k]||[]).push(r.name);}));
-    const max=Math.max(0,...Object.values(counts));
-
-    /* 熱度表 */
-    document.querySelectorAll("#resGrid .cell").forEach(c=>{
-      const n=counts[c.dataset.k]||0, a=total?n/total:0;
-      c.textContent=n||"";
-      c.style.background=n?`rgba(183,154,98,${.12+a*.78})`:"";
-      c.style.color=a>.6?"#1b140e":"";
-      c.classList.toggle("top",n>0&&n===max&&total>1);
-      c.classList.toggle("sel",c.dataset.k===selectedKey);
-      c.title=n?who[c.dataset.k].join("、"):"";
-    });
-
-    /* 最佳時段 */
-    const top=$("#top");top.innerHTML="";
-    const ranked=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b)).slice(0,3);
-    if(!ranked.length){top.innerHTML='<li class="empty" style="display:block;border:0;background:none">還沒有人填，你先來</li>';}
-    ranked.forEach(k=>{
+    const me=getName(), today=todayStr();
+    const sorted=[...list].sort((a,b)=>b.votes.length-a.votes.length||a.date.localeCompare(b.date));
+    const max=sorted[0].votes.length;
+    sorted.forEach(o=>{
+      const p=parts(o.date), voted=!!me&&o.votes.includes(me), past=o.date<today;
       const li=document.createElement("li");
-      const l=document.createElement("div");
-      const t=document.createElement("div");t.textContent=labelOf(k);
-      const w=document.createElement("div");w.className="who";w.textContent=who[k].join("、");
-      l.append(t,w);
-      const n=document.createElement("div");n.className="n";
-      n.textContent=counts[k]===total&&total>1?"全員 OK":`${counts[k]} / ${total} 人`;
-      li.append(l,n);top.appendChild(li);
-    });
+      li.className="item"+(o.votes.length===max&&list.length>1&&!past?" lead":"")+(past?" past":"");
 
-    /* 名單 */
-    const ppl=$("#people");ppl.innerHTML="";ppl.style.display=total?"flex":"none";
-    responses.forEach(r=>{
-      const c=document.createElement("span");c.className="chip";
-      c.append(document.createTextNode(r.name));
-      if(r.note){const em=document.createElement("em");em.textContent="· "+r.note;c.appendChild(em);}
-      const x=document.createElement("button");x.type="button";x.setAttribute("aria-label","刪除 "+r.name);x.textContent="×";
-      x.addEventListener("click",()=>removeOne(r.name));
-      c.appendChild(x);ppl.appendChild(c);
+      const dt=document.createElement("div");dt.className="date";
+      const md=document.createElement("div");md.className="md";md.textContent=p.m+"/"+p.d;
+      const wk=document.createElement("div");wk.className="wk";wk.textContent="週"+WK[p.w]+(p.y!==new Date().getFullYear()?" · "+p.y:"");
+      dt.append(md,wk);
+
+      const info=document.createElement("div");info.className="info";
+      if(li.classList.contains("lead")){const t=document.createElement("span");t.className="tag";t.textContent="目前最多人";info.appendChild(t);}
+      const by=document.createElement("div");by.className="by";by.textContent=(past?"已過　":"")+"由 "+o.by+" 提議";
+      const vs=document.createElement("div");vs.className="voters";vs.textContent=o.votes.join("、");
+      info.append(by,vs);
+
+      const side=document.createElement("div");side.className="side";
+      const btn=document.createElement("button");btn.type="button";btn.className="plus"+(voted?" on":"");btn.disabled=busy;
+      btn.textContent=(voted?"✓ ":"+1 ")+o.votes.length;
+      btn.setAttribute("aria-pressed",voted);
+      btn.addEventListener("click",()=>{
+        const n=getName();
+        if(!n){toast("先在上面填名字");$("#nameField").classList.add("err");$("#name").focus();window.scrollTo({top:0,behavior:"smooth"});return;}
+        try{localStorage.setItem(CONFIG.nameKey,n);}catch(_){}
+        act("vote",o.date,n);
+      });
+      side.appendChild(btn);
+      if(me&&o.by===me){
+        const del=document.createElement("button");del.type="button";del.className="del";del.textContent="刪除";
+        del.addEventListener("click",()=>{if(confirm("要刪除 "+p.m+"/"+p.d+" 這個日子嗎？"))act("remove",o.date,me);});
+        side.appendChild(del);
+      }
+      li.append(dt,info,side);ul.appendChild(li);
     });
-    showDetail(counts,who);
-  }
-  function showDetail(counts,who){
-    const d=$("#detail");
-    if(!selectedKey){d.textContent="";return;}
-    const list=who[selectedKey]||[];
-    d.innerHTML="";
-    const b=document.createElement("b");b.textContent=labelOf(selectedKey);
-    d.append(b,document.createTextNode(list.length?`　${list.length} 人可以：${list.join("、")}`:"　目前沒人選"));
-  }
-  $("#resGrid").addEventListener("click",e=>{
-    const c=e.target.closest(".cell");if(!c)return;
-    selectedKey=selectedKey===c.dataset.k?null:c.dataset.k;renderAll();
-  });
-  async function removeOne(name){
-    if(!confirm("要刪除「"+name+"」的回覆嗎？"))return;
-    if(remote){try{responses=await post({action:"delete",name});}catch(_){toast("刪除失敗");return;}}
-    else{responses=responses.filter(r=>r.name!==name);saveLocal();}
-    renderAll();
   }
 
   let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400);}
-
-  buildGrid($("#pickGrid"),"pick");buildGrid($("#resGrid"),"res");init();
+  init();
 })();
 
 /* =====================================================
-   讓大家的資料真的共用（約 5 分鐘，免費）
-   1. 用 Google 帳號開 https://script.google.com → 新增專案
-   2. 貼上下面這段程式碼
-   3. 「部署」→「新增部署作業」→ 類型選「網頁應用程式」
+   讓大家的資料真的共用（Google Apps Script，免費）
+   1. 到 script.google.com 開專案，把裡面全部內容換成下面這段
+   2. 「部署」→「新增部署作業」→ 類型「網頁應用程式」
       執行身分：我；誰可以存取：所有人 → 部署並授權
-   4. 把產生的網址貼到上面 CONFIG.endpoint 的引號裡
+      （若是更新舊專案：「部署」→「管理部署作業」→ 鉛筆 → 版本選「新版本」→ 部署，網址不變）
+   3. 把 /exec 結尾的網址貼到上面 CONFIG.endpoint 的引號裡
 
-   function doGet(){
-     const p=PropertiesService.getScriptProperties();
-     return ContentService.createTextOutput(p.getProperty('data')||'[]')
-       .setMimeType(ContentService.MimeType.JSON);
-   }
+   function doGet(){ return out(load()); }
+
    function doPost(e){
-     const p=PropertiesService.getScriptProperties();
-     let list=JSON.parse(p.getProperty('data')||'[]');
-     const b=JSON.parse(e.postData.contents);
-     list=list.filter(r=>r.name!==b.name);
-     if(b.action!=='delete') list.push({name:b.name,slots:b.slots,note:b.note||'',t:Date.now()});
-     p.setProperty('data',JSON.stringify(list));
-     return ContentService.createTextOutput(JSON.stringify(list))
-       .setMimeType(ContentService.MimeType.JSON);
+     const lock = LockService.getScriptLock();
+     lock.waitLock(10000);
+     try{
+       let list = load();
+       const b = JSON.parse(e.postData.contents);
+       const date = String(b.date||'');
+       const name = String(b.name||'').slice(0,20);
+       if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) return out(list);
+       const i = list.findIndex(o => o.date === date);
+       if(b.action === 'add' && name){
+         if(i < 0) list.push({date:date, by:name, votes:[name], t:Date.now()});
+         else if(!list[i].votes.includes(name)) list[i].votes.push(name);
+       } else if(b.action === 'vote' && name && i >= 0){
+         const v = list[i].votes, k = v.indexOf(name);
+         if(k < 0) v.push(name); else v.splice(k,1);
+         if(!v.length) list.splice(i,1);
+       } else if(b.action === 'remove' && i >= 0){
+         list.splice(i,1);
+       }
+       save(list);
+       return out(list);
+     } finally { lock.releaseLock(); }
    }
+   function load(){ return JSON.parse(PropertiesService.getScriptProperties().getProperty('dates') || '[]'); }
+   function save(l){ PropertiesService.getScriptProperties().setProperty('dates', JSON.stringify(l)); }
+   function out(l){ return ContentService.createTextOutput(JSON.stringify(l)).setMimeType(ContentService.MimeType.JSON); }
    ===================================================== */
 </script>
 </body>
