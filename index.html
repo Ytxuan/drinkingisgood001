@@ -15,18 +15,31 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(900px 500px at 50% -10%,rgba(138,58,66,.16),transparent 70%)}
+  background-image:radial-gradient(900px 500px at 50% -10%,rgba(138,58,66,.18),transparent 70%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .wrap{width:min(680px,92%);margin-inline:auto}
-header{padding:72px 0 36px;text-align:center;border-bottom:1px solid var(--line)}
-.kicker{font-size:.72rem;letter-spacing:.4em;color:var(--brass)}
-h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,7vw,2.9rem);letter-spacing:.08em;margin:14px 0 10px}
-header p{color:var(--muted);font-size:.98rem}
-.rule{width:44px;height:1px;background:var(--brass);margin:22px auto 0}
-section{padding:40px 0 8px}
-h2{font-family:var(--serif);font-size:1.25rem;font-weight:600;letter-spacing:.1em;margin-bottom:6px}
-h2 small{font-family:var(--sans);font-size:.78rem;color:var(--muted);letter-spacing:.04em;font-weight:400;margin-left:8px}
+
+/* ---------- header ---------- */
+header{position:relative;padding:0 0 38px;text-align:center;overflow:hidden}
+.lamp{display:block;width:200px;height:120px;margin:0 auto;overflow:visible;position:relative;z-index:0}
+.glass-art{display:block;width:min(210px,56vw);height:auto;margin:-8px auto 0;position:relative;z-index:1;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.cap{margin-top:6px;font-size:.68rem;letter-spacing:.42em;color:var(--brass);position:relative;z-index:1}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,7vw,2.9rem);letter-spacing:.08em;margin:18px 0 8px;position:relative;z-index:1}
+header p{color:var(--muted);font-size:.98rem;position:relative;z-index:1}
+
+/* 分隔裝飾 */
+.orn{display:flex;align-items:center;gap:14px;width:min(420px,80%);margin:6px auto 0;color:var(--brass)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--brass),transparent);opacity:.55}
+.orn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.9}
+
+section{padding:38px 0 6px}
+h2{font-family:var(--serif);font-size:1.25rem;font-weight:600;letter-spacing:.1em;margin-bottom:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2::before{content:"";width:18px;height:1px;background:var(--brass);align-self:center}
+h2 small{font-family:var(--sans);font-size:.78rem;color:var(--muted);letter-spacing:.04em;font-weight:400}
 .hint{color:var(--muted);font-size:.88rem;margin-bottom:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;
+  box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px rgba(183,154,98,.22)}
 label.lbl{display:block;font-size:.82rem;color:var(--muted);letter-spacing:.08em;margin-bottom:6px}
 input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 14px;color:var(--text);font:inherit;outline:none;transition:border-color .2s;color-scheme:dark}
 input:focus{border-color:var(--brass)}
@@ -34,8 +47,8 @@ input:focus{border-color:var(--brass)}
 .field.err input{border-color:var(--wine)}
 .msg{display:none;font-size:.8rem;color:#c9777f;margin-top:6px}
 .field.err .msg{display:block}
-.two{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
-.two .field{margin-bottom:0}
+.three{display:grid;grid-template-columns:1fr 140px auto;gap:12px;align-items:end}
+.three .field{margin-bottom:0}
 .btn{cursor:pointer;border:1px solid var(--brass);background:var(--brass);color:#1b140e;font:inherit;font-weight:700;letter-spacing:.14em;padding:11px 22px;border-radius:6px;transition:background .2s,transform .1s;white-space:nowrap;height:44px}
 .btn:hover{background:#cdb078}
 .btn:active{transform:scale(.97)}
@@ -43,38 +56,48 @@ input:focus{border-color:var(--brass)}
 .status{margin-top:14px;font-size:.78rem;color:var(--muted)}
 .status b{color:var(--brass);font-weight:500}
 
-/* list */
-.list{list-style:none;display:grid;gap:10px}
-.item{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;transition:border-color .2s}
-.item.lead{border-color:var(--brass);background:var(--panel-2)}
+/* ---------- 日期清單 ---------- */
+.list{list-style:none;display:grid;gap:12px}
+.item{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(183,154,98,.14);transition:border-color .2s}
+.item.lead{border-color:var(--brass);background:var(--panel-2);box-shadow:inset 0 0 0 3px var(--panel-2),inset 0 0 0 4px rgba(183,154,98,.4)}
 .item.past{opacity:.45}
 .date{text-align:center;border-right:1px solid var(--line);padding-right:14px}
-.date .md{font-family:var(--serif);font-size:1.45rem;line-height:1.2;font-weight:700}
-.date .wk{font-size:.78rem;color:var(--muted);letter-spacing:.1em}
+.date .md{font-family:var(--serif);font-size:1.5rem;line-height:1.2;font-weight:700}
+.date .wk{font-size:.76rem;color:var(--muted);letter-spacing:.1em}
+.date .tm{margin-top:4px;font-size:.88rem;color:var(--brass);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .info{min-width:0}
 .tag{display:inline-block;font-size:.68rem;letter-spacing:.16em;color:var(--brass);border:1px solid var(--brass);border-radius:99px;padding:0 9px;margin-bottom:4px}
 .by{font-size:.8rem;color:var(--muted)}
 .voters{font-size:.9rem;word-break:break-all}
-.side{display:flex;flex-direction:column;align-items:center;gap:6px}
-.plus{cursor:pointer;min-width:70px;height:40px;border-radius:99px;border:1px solid var(--brass);background:transparent;color:var(--brass);font:inherit;font-size:.95rem;letter-spacing:.04em;transition:background .2s,color .2s,transform .1s}
+.del{border:0;background:none;color:var(--muted);font-size:.74rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0;margin-top:2px}
+.del:hover{color:#c9777f}
+.side{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:76px}
+.cnt{text-align:center;line-height:1.1}
+.cnt b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:700}
+.cnt span{font-size:.7rem;color:var(--muted);letter-spacing:.14em}
+.plus{cursor:pointer;width:100%;min-width:76px;height:38px;border-radius:99px;border:1px solid var(--brass);background:transparent;color:var(--brass);font:inherit;font-size:.9rem;letter-spacing:.06em;white-space:nowrap;transition:background .2s,color .2s,transform .1s}
 .plus:hover{background:rgba(183,154,98,.15)}
 .plus:active{transform:scale(.94)}
 .plus.on{background:var(--brass);color:#1b140e;font-weight:700}
 .plus:disabled{opacity:.5;cursor:wait}
-.del{border:0;background:none;color:var(--muted);font-size:.74rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.del:hover{color:#c9777f}
 .empty{padding:34px 0;text-align:center;color:var(--muted);font-size:.92rem;border:1px dashed var(--line);border-radius:10px}
-footer{padding:56px 0 64px;text-align:center;color:var(--muted);font-size:.85rem;letter-spacing:.1em}
-.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);opacity:0;background:var(--text);color:var(--bg);padding:10px 22px;border-radius:6px;font-size:.9rem;transition:.35s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
+
+footer{padding:50px 0 60px;text-align:center;color:var(--muted);font-size:.85rem;letter-spacing:.1em}
+footer .orn{margin-bottom:20px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);opacity:0;background:var(--text);color:var(--bg);padding:10px 22px;border-radius:6px;font-size:.9rem;transition:.35s;pointer-events:none;z-index:99;max-width:90%;text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1}
-@media(max-width:520px){
-  .card{padding:16px}
-  .two{grid-template-columns:1fr}
-  .btn{width:100%}
-  .item{grid-template-columns:62px 1fr;gap:12px}
-  .side{grid-column:1 / -1;flex-direction:row;justify-content:space-between}
-  .date .md{font-size:1.25rem}
-  header{padding-top:56px}
+
+@media(max-width:560px){
+  .card{padding:18px}
+  .three{grid-template-columns:1fr 1fr}
+  .three .btn{grid-column:1 / -1;width:100%}
+  .item{grid-template-columns:70px 1fr;gap:12px;padding:14px}
+  .side{grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:center;gap:14px;padding-top:10px;border-top:1px solid var(--line)}
+  .cnt{display:flex;align-items:baseline;gap:6px}
+  .cnt b{display:inline;font-size:1.5rem}
+  .plus{width:auto;min-width:104px;padding:0 20px}
+  .date .md{font-size:1.3rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -82,31 +105,90 @@ footer{padding:56px 0 64px;text-align:center;color:var(--muted);font-size:.85rem
 <body>
 
 <header>
+  <!-- 吊燈 -->
+  <svg class="lamp" viewBox="0 0 200 120" aria-hidden="true">
+    <defs>
+      <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffb35c" stop-opacity=".30"/>
+        <stop offset="1" stop-color="#ffb35c" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <polygon points="62,96 138,96 232,380 -32,380" fill="url(#cone)"/>
+    <line x1="100" y1="0" x2="100" y2="58" stroke="#b79a62" stroke-opacity=".7" stroke-width="1.5"/>
+    <path d="M70 96 L82 58 H118 L130 96 Z" fill="#2b1f17" stroke="#b79a62" stroke-opacity=".8" stroke-width="1.5"/>
+    <ellipse cx="100" cy="97" rx="30" ry="4" fill="#ffd9a0"/>
+  </svg>
+
+  <!-- THE GODFATHER -->
+  <svg class="glass-art" viewBox="0 0 220 250" role="img" aria-label="一杯 Godfather 調酒">
+    <defs>
+      <linearGradient id="amb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dc8f2e"/><stop offset="1" stop-color="#7d4112"/></linearGradient>
+      <linearGradient id="gls" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".25" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+      <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#cfe6f5" stop-opacity=".16"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb35c" stop-opacity=".38"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+      <clipPath id="body"><path d="M50 72 H170 L162 206 Q161 214 153 214 H67 Q59 214 58 206 Z"/></clipPath>
+    </defs>
+    <ellipse cx="110" cy="190" rx="108" ry="56" fill="url(#glow)"/>
+    <!-- 杯墊 -->
+    <ellipse cx="110" cy="226" rx="86" ry="14" fill="#241912" stroke="#b79a62" stroke-opacity=".6"/>
+    <ellipse cx="110" cy="224" rx="75" ry="10.500" fill="none" stroke="#b79a62" stroke-opacity=".3"/>
+    <!-- 酒液 -->
+    <g clip-path="url(#body)">
+      <rect x="40" y="108" width="140" height="120" fill="url(#amb)"/>
+      <ellipse cx="110" cy="108" rx="62" ry="5" fill="#f2b862" opacity=".85"/>
+      <rect x="50" y="196" width="120" height="22" fill="#000" opacity=".2"/>
+    </g>
+    <!-- 冰塊 -->
+    <g transform="rotate(-8 108 138)">
+      <rect x="78" y="104" width="62" height="62" rx="10" fill="url(#ice)" stroke="#fff" stroke-opacity=".6" stroke-width="1.500"/>
+      <path d="M88 116 H104" stroke="#fff" stroke-opacity=".75" stroke-width="2.500" stroke-linecap="round"/>
+    </g>
+    <!-- 杯身 -->
+    <path d="M50 72 H170 L162 206 Q161 214 153 214 H67 Q59 214 58 206 Z" fill="url(#gls)" stroke="#e8dcc4" stroke-opacity=".6" stroke-width="2"/>
+    <ellipse cx="110" cy="72" rx="60" ry="6" fill="none" stroke="#e8dcc4" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M60 86 L65 190" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+    <!-- 橙皮 -->
+    <path d="M156 70 C186 46 206 70 190 92 C182 102 170 100 164 96" fill="none" stroke="#d9741a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M156 70 C186 46 206 70 190 92 C182 102 170 100 164 96" fill="none" stroke="#f4a53f" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="cap">THE GODFATHER</div>
+
   <div class="wrap">
-    <div class="kicker">LET'S GET TIPSY</div>
     <h1>微醺之夜</h1>
     <p>老地方，老朋友。提個日子，可以的就 +1。</p>
-    <div class="rule"></div>
   </div>
 </header>
+
+<!-- 酒吧小圖示分隔 -->
+<div class="orn" aria-hidden="true">
+  <svg viewBox="0 0 32 32"><path d="M12 3h8M13 3v6l-3 4v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V13l-3-4V3"/><path d="M10 17h12"/></svg>
+  <svg viewBox="0 0 32 32"><path d="M6 7h20l-2.500 20H8.500z"/><path d="M7 14h18"/></svg>
+  <svg viewBox="0 0 32 32"><path d="M10 3h12v5H10zM9 8h14l-1.500 20h-11z"/><path d="M13 14h6"/></svg>
+  <svg viewBox="0 0 32 32"><path d="M5 6h22c0 9-7 13-11 13S5 15 5 6z"/><path d="M16 19v8M10 28h12"/></svg>
+</div>
 
 <main class="wrap">
   <section>
     <h2>提一個日子</h2>
-    <p class="hint">別人提過的日子，也可以直接在下面 +1。</p>
+    <p class="hint">別人提過的，也可以直接在下面 +1。</p>
     <form class="card" id="form" novalidate>
       <div class="field" id="nameField">
         <label class="lbl" for="name">你的名字</label>
         <input type="text" id="name" maxlength="20" placeholder="你是誰" autocomplete="nickname">
         <div class="msg">先寫個名字吧</div>
       </div>
-      <div class="two">
+      <div class="three">
         <div class="field" id="dateField">
           <label class="lbl" for="date">幾月幾號</label>
           <input type="date" id="date">
-          <div class="msg" id="dateMsg">請選一個今天以後的日期</div>
+          <div class="msg">請選今天以後的日期</div>
         </div>
-        <button class="btn" type="submit" id="addBtn">提議這天</button>
+        <div class="field" id="timeField">
+          <label class="lbl" for="time">幾點</label>
+          <input type="time" id="time" value="19:00" step="900">
+          <div class="msg" id="timeMsg">請選時間</div>
+        </div>
+        <button class="btn" type="submit">提議這天</button>
       </div>
       <div class="status" id="status"></div>
     </form>
@@ -114,12 +196,17 @@ footer{padding:56px 0 64px;text-align:center;color:var(--muted);font-size:.85rem
 
   <section>
     <h2>大家提的日子<small id="count"></small></h2>
-    <p class="hint">按 +1 表示這天你可以，再按一次取消。</p>
+    <p class="hint">按 +1 表示你可以，再按一次取消。</p>
     <ul class="list" id="list"></ul>
   </section>
 </main>
 
-<footer>喝酒不開車　·　不見不散</footer>
+<footer>
+  <div class="orn" aria-hidden="true">
+    <svg viewBox="0 0 32 32"><path d="M5 6h22c0 9-7 13-11 13S5 15 5 6z"/><path d="M16 19v8M10 28h12"/></svg>
+  </div>
+  喝酒不開車　·　不見不散
+</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -130,8 +217,8 @@ footer{padding:56px 0 64px;text-align:center;color:var(--muted);font-size:.85rem
    ===================================================== */
 const CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbwMltTUw7LMasH2LMshHx997OUnuu2OqnGDQmpwV1C8RJtKB5_lPrF0yScq3wiA0R8zTA/exec",
-  storageKey: "tipsy-night-v3-dates",
-  nameKey: "tipsy-night-v3-name"
+  storageKey: "tipsy-night-v4-dates",
+  nameKey: "tipsy-night-v4-name"
 };
 
 (function(){
@@ -143,6 +230,7 @@ const CONFIG = {
   /* ---------- 日期工具（避免時區誤差） ---------- */
   const pad=n=>String(n).padStart(2,"0");
   const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
+  const nowTime=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes());};
   const parts=s=>{const [y,m,d]=s.split("-").map(Number);return{y,m,d,w:new Date(y,m-1,d).getDay()};};
   $("#date").min=todayStr();
 
@@ -150,8 +238,7 @@ const CONFIG = {
   try{$("#name").value=localStorage.getItem(CONFIG.nameKey)||"";}catch(_){}
   const getName=()=>$("#name").value.trim();
   $("#name").addEventListener("change",()=>{try{localStorage.setItem(CONFIG.nameKey,getName());}catch(_){} render();});
-  $("#name").addEventListener("input",()=>$("#nameField").classList.remove("err"));
-  $("#date").addEventListener("input",()=>$("#dateField").classList.remove("err"));
+  ["name","date","time"].forEach(k=>$("#"+k).addEventListener("input",()=>$("#"+k+"Field").classList.remove("err")));
 
   /* ---------- 儲存 ---------- */
   const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(CONFIG.storageKey)||"[]");}catch(_){return[];}};
@@ -160,15 +247,15 @@ const CONFIG = {
     const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
     return r.json();
   }
-  /* 統一入口：action = add | vote | remove */
-  async function act(action,date,name){
+  /* action = add | vote | remove；id = "YYYY-MM-DD HH:MM" */
+  async function act(action,id,name){
     if(busy)return; busy=true; render();
     try{
-      if(remote){ list=await post({action,date,name}); }
+      if(remote){ list=await post({action,date:id,name}); }
       else{
-        const i=list.findIndex(o=>o.date===date);
+        const i=list.findIndex(o=>o.date===id);
         if(action==="add"){
-          if(i<0) list.push({date,by:name,votes:[name],t:Date.now()});
+          if(i<0) list.push({date:id,by:name,votes:[name],t:Date.now()});
           else if(!list[i].votes.includes(name)) list[i].votes.push(name);
         }else if(action==="vote"&&i>=0){
           const v=list[i].votes,k=v.indexOf(name); k<0?v.push(name):v.splice(k,1);
@@ -195,17 +282,22 @@ const CONFIG = {
   /* ---------- 提議 ---------- */
   $("#form").addEventListener("submit",async e=>{
     e.preventDefault();
-    const name=getName(), date=$("#date").value;
+    const name=getName(), date=$("#date").value, time=$("#time").value;
     $("#nameField").classList.toggle("err",!name);
     const badDate=!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<todayStr();
     $("#dateField").classList.toggle("err",badDate);
+    let badTime=!/^\d{2}:\d{2}$/.test(time), tmsg="請選時間";
+    if(!badTime&&!badDate&&date===todayStr()&&time<=nowTime()){badTime=true;tmsg="這個時間已經過了";}
+    $("#timeMsg").textContent=tmsg;
+    $("#timeField").classList.toggle("err",badTime);
     if(!name){$("#name").focus();return;}
-    if(badDate)return;
+    if(badDate||badTime)return;
     try{localStorage.setItem(CONFIG.nameKey,name);}catch(_){}
-    const existed=list.some(o=>o.date===date);
-    await act("add",date,name);
+    const id=date+" "+time;
+    const existed=list.some(o=>o.date===id);
+    await act("add",id,name);
     $("#date").value="";
-    toast(existed?"這天已經有人提了，幫你 +1":"已提議，等朋友 +1");
+    toast(existed?"這個時間已經有人提了，幫你 +1":"已提議，等朋友 +1");
   });
 
   /* ---------- 畫面 ---------- */
@@ -220,24 +312,37 @@ const CONFIG = {
     const sorted=[...list].sort((a,b)=>b.votes.length-a.votes.length||a.date.localeCompare(b.date));
     const max=sorted[0].votes.length;
     sorted.forEach(o=>{
-      const p=parts(o.date), voted=!!me&&o.votes.includes(me), past=o.date<today;
+      const [dpart,tpart]=o.date.split(" ");
+      const p=parts(dpart), voted=!!me&&o.votes.includes(me), past=dpart<today;
+      const lead=o.votes.length===max&&list.length>1&&!past;
       const li=document.createElement("li");
-      li.className="item"+(o.votes.length===max&&list.length>1&&!past?" lead":"")+(past?" past":"");
+      li.className="item"+(lead?" lead":"")+(past?" past":"");
 
       const dt=document.createElement("div");dt.className="date";
       const md=document.createElement("div");md.className="md";md.textContent=p.m+"/"+p.d;
       const wk=document.createElement("div");wk.className="wk";wk.textContent="週"+WK[p.w]+(p.y!==new Date().getFullYear()?" · "+p.y:"");
       dt.append(md,wk);
+      if(tpart){const tm=document.createElement("div");tm.className="tm";tm.textContent=tpart;dt.appendChild(tm);}
 
       const info=document.createElement("div");info.className="info";
-      if(li.classList.contains("lead")){const t=document.createElement("span");t.className="tag";t.textContent="目前最多人";info.appendChild(t);}
+      if(lead){const t=document.createElement("span");t.className="tag";t.textContent="目前最多人";info.appendChild(t);}
       const by=document.createElement("div");by.className="by";by.textContent=(past?"已過　":"")+"由 "+o.by+" 提議";
       const vs=document.createElement("div");vs.className="voters";vs.textContent=o.votes.join("、");
       info.append(by,vs);
+      if(me&&o.by===me){
+        const del=document.createElement("button");del.type="button";del.className="del";del.textContent="刪除這個日子";
+        del.addEventListener("click",()=>{if(confirm("要刪除 "+p.m+"/"+p.d+(tpart?" "+tpart:"")+" 嗎？"))act("remove",o.date,me);});
+        info.appendChild(del);
+      }
 
+      /* 票數與按鈕分開顯示：數字一個、按鈕一個，不會再混在一起 */
       const side=document.createElement("div");side.className="side";
+      const cnt=document.createElement("div");cnt.className="cnt";
+      const b=document.createElement("b");b.textContent=o.votes.length;
+      const sp=document.createElement("span");sp.textContent="人可以";
+      cnt.append(b,sp);
       const btn=document.createElement("button");btn.type="button";btn.className="plus"+(voted?" on":"");btn.disabled=busy;
-      btn.textContent=(voted?"✓ ":"+1 ")+o.votes.length;
+      btn.textContent=voted?"✓ 已 +1":"+1";
       btn.setAttribute("aria-pressed",voted);
       btn.addEventListener("click",()=>{
         const n=getName();
@@ -245,12 +350,8 @@ const CONFIG = {
         try{localStorage.setItem(CONFIG.nameKey,n);}catch(_){}
         act("vote",o.date,n);
       });
-      side.appendChild(btn);
-      if(me&&o.by===me){
-        const del=document.createElement("button");del.type="button";del.className="del";del.textContent="刪除";
-        del.addEventListener("click",()=>{if(confirm("要刪除 "+p.m+"/"+p.d+" 這個日子嗎？"))act("remove",o.date,me);});
-        side.appendChild(del);
-      }
+      side.append(cnt,btn);
+
       li.append(dt,info,side);ul.appendChild(li);
     });
   }
@@ -260,42 +361,62 @@ const CONFIG = {
 })();
 
 /* =====================================================
-   讓大家的資料真的共用（Google Apps Script，免費）
-   1. 到 script.google.com 開專案，把裡面全部內容換成下面這段
-   2. 「部署」→「新增部署作業」→ 類型「網頁應用程式」
-      執行身分：我；誰可以存取：所有人 → 部署並授權
-      （若是更新舊專案：「部署」→「管理部署作業」→ 鉛筆 → 版本選「新版本」→ 部署，網址不變）
-   3. 把 /exec 結尾的網址貼到上面 CONFIG.endpoint 的引號裡
+   Google Apps Script（後端）— 這版有改一行：日期格式多了「 HH:MM」
+   更新方式：script.google.com 打開原專案 → 全部換成下面程式碼 → 存檔
+   →「部署」→「管理部署作業」→ 鉛筆 → 版本選「新版本」→ 部署（網址不變）
 
-   function doGet(){ return out(load()); }
+   function doGet() {
+     return out(load());
+   }
 
-   function doPost(e){
+   function doPost(e) {
      const lock = LockService.getScriptLock();
      lock.waitLock(10000);
-     try{
+     try {
        let list = load();
        const b = JSON.parse(e.postData.contents);
-       const date = String(b.date||'');
-       const name = String(b.name||'').slice(0,20);
-       if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) return out(list);
+       const date = String(b.date || '');
+       const name = String(b.name || '').slice(0, 20);
+
+       if (!/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(date)) return out(list);
+
        const i = list.findIndex(o => o.date === date);
-       if(b.action === 'add' && name){
-         if(i < 0) list.push({date:date, by:name, votes:[name], t:Date.now()});
-         else if(!list[i].votes.includes(name)) list[i].votes.push(name);
-       } else if(b.action === 'vote' && name && i >= 0){
-         const v = list[i].votes, k = v.indexOf(name);
-         if(k < 0) v.push(name); else v.splice(k,1);
-         if(!v.length) list.splice(i,1);
-       } else if(b.action === 'remove' && i >= 0){
-         list.splice(i,1);
+
+       if (b.action === 'add' && name) {
+         if (i < 0) {
+           list.push({ date: date, by: name, votes: [name], t: Date.now() });
+         } else if (!list[i].votes.includes(name)) {
+           list[i].votes.push(name);
+         }
+       } else if (b.action === 'vote' && name && i >= 0) {
+         const v = list[i].votes;
+         const k = v.indexOf(name);
+         if (k < 0) v.push(name);
+         else v.splice(k, 1);
+         if (!v.length) list.splice(i, 1);
+       } else if (b.action === 'remove' && i >= 0) {
+         list.splice(i, 1);
        }
+
        save(list);
        return out(list);
-     } finally { lock.releaseLock(); }
+     } finally {
+       lock.releaseLock();
+     }
    }
-   function load(){ return JSON.parse(PropertiesService.getScriptProperties().getProperty('dates') || '[]'); }
-   function save(l){ PropertiesService.getScriptProperties().setProperty('dates', JSON.stringify(l)); }
-   function out(l){ return ContentService.createTextOutput(JSON.stringify(l)).setMimeType(ContentService.MimeType.JSON); }
+
+   function load() {
+     return JSON.parse(PropertiesService.getScriptProperties().getProperty('dates') || '[]');
+   }
+
+   function save(l) {
+     PropertiesService.getScriptProperties().setProperty('dates', JSON.stringify(l));
+   }
+
+   function out(l) {
+     return ContentService.createTextOutput(JSON.stringify(l))
+       .setMimeType(ContentService.MimeType.JSON);
+   }
    ===================================================== */
 </script>
 </body>
